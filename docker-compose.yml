@@ -1,0 +1,14 @@
+services:
+  tarantool:
+    image: tarantool/tarantool:3.2
+    container_name: tarantool
+    ports:
+      - "3301:3301"
+
+  gRPC-service:
+    build: .
+    depends_on:
+      - tarantool
+    ports:
+      - "50051:50051"
+
