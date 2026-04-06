@@ -16,7 +16,7 @@
         <grpc.version>1.75.0</grpc.version>
         <protobuf.version>4.34.1</protobuf.version>
         <slf4j.version>2.0.17</slf4j.version>
-        <logback.version>1.5.21</logback.version>
+        <logback.version>1.5.32</logback.version>
         <os.maven.plugin.version>1.7.1</os.maven.plugin.version>
         <protobuf.maven.plugin.version>0.6.1</protobuf.maven.plugin.version>
     </properties>
