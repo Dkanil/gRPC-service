@@ -5,7 +5,7 @@ COPY src ./src
 RUN mvn clean package
 
 FROM eclipse-temurin:21-jre
-COPY --from=build /home/app/target/*.jar /app/app.jar
+COPY --from=build /app/target/*.jar /app/app.jar
 
 EXPOSE 50051
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

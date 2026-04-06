@@ -4,11 +4,16 @@ services:
     container_name: tarantool
     ports:
       - "3301:3301"
+    volumes:
+        - ./init.lua:/docker-entrypoint-initdb.d/init.lua
 
   gRPC-service:
     build: .
+    container_name: grpc-service
     depends_on:
       - tarantool
     ports:
       - "50051:50051"
-
+    environment:
+      - DB_HOST=127.0.0.1
+      - DB_PORT=3301
