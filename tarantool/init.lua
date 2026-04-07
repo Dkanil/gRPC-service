@@ -10,4 +10,5 @@ local kv = box.schema.space.create('KV', {
 
 kv:create_index('primary', { parts = { 'key' }, type = 'TREE', if_not_exists = true })
 
-box.schema.user.grant('admin', 'read,write,execute', 'universe', nil, { if_not_exists = true })
+box.schema.user.create('app_user', { password = 'app_password', if_not_exists = true })
+box.schema.user.grant('app_user', 'read,write', 'space', 'KV', { if_not_exists = true })

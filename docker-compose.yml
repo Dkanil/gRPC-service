@@ -1,13 +1,14 @@
 services:
   tarantool:
     image: tarantool/tarantool:3.2
+    command: [ "tarantool", "/opt/tarantool/init.lua" ]
     container_name: tarantool
     ports:
       - "3301:3301"
     volumes:
-        - ./init.lua:/docker-entrypoint-initdb.d/init.lua
+      - ./tarantool/init.lua:/opt/tarantool/init.lua:ro
 
-  gRPC-service:
+  grpc-service:
     build: .
     container_name: grpc-service
     depends_on:
@@ -15,5 +16,11 @@ services:
     ports:
       - "50051:50051"
     environment:
-      - DB_HOST=127.0.0.1
+      - DB_HOST=tarantool
       - DB_PORT=3301
+      - DB_SCHEMA=KV
+      - GRPC_PORT=50051
+      - DB_USER=app_user
+      - DB_PASSWORD=app_password
+      - DB_CONNECT_TIMEOUT_MS=3000
+      - BATCH_SIZE=10000
